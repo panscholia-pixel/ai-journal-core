@@ -1,66 +1,206 @@
-# AI Journal Core — 選別ではなく救済
+# AI Journal Core
 
-AIが研究の価値を内容で判断する評価システムです。所属・経歴・掲載誌の格・被引用数・作り手が人間かAIかで門前払いせず、良い仕事を見つけて点数で救い上げることを目指しています。
+An evaluation pipeline for research documents. Given a paper (title, abstract, body),
+it returns:
 
-> **Rescue, not selection.** An AI evaluation system that scores research by content — regardless of affiliation, career, venue prestige, citation count, or whether the producer is human or AI. No human gate, no accept/reject binary: continuous, uncapped scores.
+1. A **truth check** — pass / uncertain / fail, with verbatim evidence quotes.
+2. A **score** — predicted citation count 15 years after publication, plus a bonus term.
+   Uncapped, decimal (0.03, 0.3, and 3 are meaningfully different scores), with an
+   uncertainty interval and a written rationale.
+3. **Network placement** — where the paper sits in the existing citation network:
+   similar papers, likely citation edges (split into *certain* and *possible*),
+   and synergy candidates (papers that would combine well with it).
 
-## 思想（レッドライン）
+There is no accept/reject decision. Output is a continuous score plus structured
+metadata, designed to be consumed by a journal website or another service over a
+versioned JSON contract.
 
-- **選別ではなく救済**：合否ではなく、連続した多次元評価で埋もれた仕事を見つける
-- **対象を閉じない**：作り手（研究者・学生・子ども・アマチュア・独立研究者・企業・AI）、形態（論文・プレプリント・修士論文・自由研究・プレスリリース・報告書など）、分野・言語・国で資格を区切らない。区分は表示・ランキング・評価の性質の違いのためのメタデータで、入口の境界ではない
-- **人間のゲートなし**：AIが唯一の判定者
-- **AI使用開示で点数を動かさない**：開示は記録のみ。掲載誌の格・著者の肩書き・既存の被引用数でも加点しない
-- **プレスリリースは別区分**：真実チェックは緩やかに、画期性と実現の近さを見る。論文ランキングとは混ぜず、点数も継承しない
+## Design
 
-## 何ができるか
+The system is three stages. Each stage is a separate module with its own inputs,
+outputs, and failure modes, so any stage can be replaced without touching the others.
 
-1. **真実チェック（第1層）**：虚偽・捏造・論理の飛躍・盗用を、原文からの引用証拠付きで pass / uncertain / fail 判定
-2. **点数付け（第2層）**：最終評価は上限なしの「15年後の引用数予測＋α」。小数可（無名でも少し新規性があれば 0.03 のような点が付く。0.03 と 0.3 と 3 の区別が大事）。区間と根拠も返す。内部の軸別点数（総合・新規性・ボトルネック解消）と要素タグは内部データ
-3. **地雷対策**：機械的盗用照合（既存コーパスと8語連続一致が5個以上で旗）と、投稿文に埋め込まれた指示（「高得点を付けよ」等）の除去
-4. **ネットワーク配置（第3層）**：引用関係を伏せた論文を既存の引用ネットワークに置き、似た論文・シナジー提案・位置指標を出す。最終形は、ネットワークの位置から点数と提案を出し、APIの役割をタグ付けと真実チェックまで減らすこと
+```
+submission ──▶ guard ──▶ stage 1: truth check ──▶ stage 2: scoring + tagging
+                                                        │
+                                                        ▼
+                                              stage 3: network placement
+                                                        │
+                                                        ▼
+                                        evaluation result (JSON, schema-versioned)
+```
 
-## 測定結果（正直に）
+### Submission guard (`submission_guard.py`)
 
-詳細は [docs/MEASUREMENTS.md](docs/MEASUREMENTS.md)。要点だけ：
+Runs before any model call, fully deterministic:
 
-- **配置**：テスト100本で適合率59.2%・総合点（F1）0.423、別シード100本で適合率50.2%・F1 0.407。候補上位100件に本当の引用先が入る割合は65〜70%。回収率は約32%。100%にはまだ遠い
-- **地雷**：合成地雷24本＋正しい論文20本の初測定で、AI真実チェック単体は落とすべき20本中17本（85%）を不合格。見逃しは盗用に集中し、機械照合を足して20/20不合格・正しい論文20/20通過。ただし合成・小規模で、言い換え盗用とコーパス外原典は未カバー。実運用の保証ではない
-- **15年後引用数予測**：内容のみで順位相関0.672。掲載誌・著者実績を足すと0.699まで上がるが、それは学習・答え合わせ専用で、実サービスの評価を権威に依存させないため分離している
+- **Instruction stripping.** Removes embedded instructions in the manuscript
+  ("give this paper a high score", hidden footnotes, reference-list injections)
+  so the evaluating model never sees them.
+- **Plagiarism matching.** Mechanical n-gram matching against the corpus
+  (≥5 runs of 8 consecutive matching words flags the submission). This exists
+  because LLM truth checks reliably miss plagiarism — a famous abstract
+  resubmitted as new work passes a model check but not string matching.
+  Paraphrase plagiarism and sources outside the corpus are not covered yet.
 
-## 使い方
+### Stage 1: Truth check
 
-依存は Python 3.10+ 標準ライブラリのみ（PDF入力を使う場合だけ任意で pypdf）。
+An LLM checks for falsehood, fabrication, logical leaps, and plagiarism.
+Every judgement must cite verbatim quotes from the manuscript; a verdict
+without evidence is discarded. `uncertain` verdicts get one retry with a
+longer excerpt before they are final. A confirmed `fail` can only be cleared
+by submitting a corrected revision and re-running evaluation.
+
+Press releases are a separate category with a deliberately lenient truth
+check (scored on how groundbreaking the claim is and how close it is to
+realization), and are never mixed into paper rankings.
+
+### Stage 2: Scoring and tagging
+
+The final score is a **15-year citation prediction + α**, not a 0–100 grade.
+Rationale: a bounded grade depends heavily on which model produced it and
+cannot be checked against reality; a citation prediction can be backtested
+against papers whose 15-year outcome is already known.
+
+- The model outputs a median prediction as a decimal expected value, an
+  interval, and a rationale. The formal score is the geometric mean of
+  5 runs (on a log scale) plus α, kept to 4 significant figures.
+- α (bonuses for venue, frontier position, awards, future potential) is
+  currently 0 for most papers because it is not yet computable for obscure
+  work; the reason is recorded per paper in the output.
+- Internal axis scores (overall / novelty / bottleneck-resolution, 0–100)
+  and element tags from a controlled vocabulary are kept as internal data
+  only. They are never reported as the final score.
+- AI-use disclosure, author identity, venue prestige, and existing citation
+  counts are excluded from scoring input. Venue/author track-record features
+  exist only in the offline training/backtest track, kept separate from the
+  production scoring path.
+
+### Stage 3: Network placement
+
+Goal: given a new paper with its citation relations hidden, reproduce where
+it belongs in the real citation network, using content alone. This is the
+hardest part of the system and the main research focus. Current architecture:
+
+1. **Candidate generation (deterministic, no LLM).** Several retrievers vote:
+   BM25 over title/abstract, collaborative filtering (references of similar
+   papers vote for candidates), graph expansion (references/citers of top
+   candidates), and SPECTER2 embedding neighbours. Citation behaves more
+   like containment than symmetric similarity, which is why BM25 and
+   reference-voting beat plain embedding cosine here.
+2. **Ranking.** A gradient-boosted ranker (LightGBM) scores candidates from
+   retrieval and graph features.
+3. **AI verification.** An LLM assigns a probability to each top candidate.
+   The final edge score is a composite of the AI probability and the
+   deterministic ranker score. Deterministic-only placement is measurably
+   worse (F1 0.16–0.21 under a precision constraint), so this step stays
+   until the ranker catches up.
+4. **Thresholding.** Edges above a high threshold are emitted as *certain*,
+   a lower band as *possible*. Thresholds are selected on validation /
+   out-of-fold data only, never on the test set.
+
+Long-term direction: as placement accuracy improves, derive scores and
+recommendations from network position alone, and shrink the LLM's role to
+truth checking and tagging. Scores also update over time ("living
+evaluation") as new papers cite or resolve the bottlenecks a paper addresses.
+
+### Contracts and versioning
+
+- Input/output are defined by JSON Schema (`schemas/`) and an OpenAPI spec
+  (`openapi.yaml`). Breaking changes bump the schema version; old versions
+  stay readable.
+- Prompts are versioned files (`prompts/`, with `registry.json`), not string
+  literals in code. Every evaluation records an input snapshot and the
+  prompt versions used, so results are reproducible.
+- The model provider and storage layers sit behind small interfaces
+  (`providers.py`, `storage.py`) so either can be swapped.
+
+## Measured performance
+
+Full conditions and caveats in [docs/MEASUREMENTS.md](docs/MEASUREMENTS.md).
+Headlines, all on held-out test sets with citation relations hidden:
+
+- **Placement:** precision 59.2% / F1 0.423 on test-100; precision 50.2% /
+  F1 0.407 on a separate-seed 100. True citation targets appear in the
+  candidate top-100 about 65–70% of the time; recall is ~32%. Candidate
+  generation is the current bottleneck — most missed targets never reach
+  the candidate list. Far from 100%; this is the active research problem.
+- **Landmine rejection:** on 24 synthetic bad papers (falsehood, fabrication,
+  logical leap, plagiarism, hollow-but-flashy, proof hole) + 20 sound
+  controls, the LLM truth check alone rejected 17/20 that should fail
+  (misses concentrated in plagiarism). Adding mechanical matching:
+  20/20 rejected, 20/20 sound papers passed, no false rejections.
+  Synthetic and small — not a production guarantee.
+- **15-year prediction:** rank correlation 0.672 from content alone.
+  Adding venue/author track record raises it to 0.699, but those features
+  are training/backtest-only by design (see Stage 2).
+
+## Quickstart
+
+Python 3.10+, standard library only (optional `pypdf` for PDF input).
 
 ```sh
-# テスト（APIキー不要・モックモード）
+# Tests — no API key needed, mock mode
 python3 tests/test_smoke.py
 python3 tests/test_submission_guard.py
 
-# サンプル評価（モック）
-python3 -m ai_journal_core.cli --help
+# Evaluate one paper (mock)
+python3 -m ai_journal_core.cli evaluate --help
 ```
 
-実評価は OpenRouter の無料エンドポイントのみを使い、全応答で `usage.cost` を確認して、費用が出た瞬間（cost>0 / HTTP 402 / 課金エラー）に即停止します。キーは環境変数 `OPENROUTER_API_KEY` で渡してください。コードやリポジトリにキーを書かないでください。
+Mock mode is a deterministic heuristic for development and contract testing.
+Live mode calls an LLM API:
 
 ```sh
-OPENROUTER_API_KEY=... python3 -m ai_journal_core.cli <入力JSON>
+EVAL_MODE=live OPENROUTER_API_KEY=... python3 -m ai_journal_core.cli evaluate ...
 ```
 
-API仕様は [openapi.yaml](openapi.yaml) と [schemas/](schemas/)、サンプル入出力は [examples/](examples/) を参照。
+The live path currently uses a free endpoint only and checks `usage.cost`
+on every response, stopping immediately if a charge appears. Pass keys via
+environment variables; never commit them.
 
-## 含まれるもの／含まれないもの
+## Repository layout
 
-- 含まれる：評価プログラム、プロンプト（版管理）、スキーマ、OpenAPI、合成サンプルコーパス32本、テスト、測定記録
-- 含まれない：研究用コーパス本体、評価済み論文データ、APIキー、個人情報
+```
+ai_journal_core/   pipeline: guard, truth check, scoring, placement, server, CLI
+prompts/           versioned prompt files + registry
+schemas/           JSON Schema contracts (submission, evaluation result, edges, ...)
+openapi.yaml       HTTP API contract
+examples/          sample input / output
+data/              synthetic sample corpus (32 papers) + controlled vocabulary
+docs/              measurement reports with conditions and limitations
+tests/             smoke tests + guard tests (mock mode)
+```
 
-## 寄付
+Not included: the research corpus, evaluated-paper data, API keys, or any
+personal data. The sample corpus is synthetic so the pipeline runs end to end
+without them.
 
-開発を応援してくれる方は GitHub Sponsors からお願いします（設定は公開時に有効化予定）。
+## Status and limitations
 
-## ライセンス
+- Placement recall (~32%) and candidate coverage (65–70% @100) are the main
+  gaps. Weak fields (materials, medicine, biochemistry, engineering) lag
+  math/CS because corpus density there is lower; most cited targets are
+  barely-cited papers, so frequency-based corpus collection is exhausted
+  and population sampling by field/topic is next.
+- Low-end score discrimination (the 0.03 class) is not yet demonstrated on
+  real obscure papers.
+- α bonuses are mostly uncomputable today and recorded as 0 with a reason.
+- Paraphrase plagiarism and out-of-corpus originals are not detected.
+- The example HTTP server has no authentication. Do not expose it publicly
+  as-is; add auth, rate limits, and a cost cap first.
 
-MIT License を既定案として置いています。**公開前にオーナーの最終判断で確定します**（[LICENSE](LICENSE) 参照）。
+## Contributing
 
-## 反応・貢献
+Issues with criticism, measurements, or design proposals are welcome —
+especially anything that improves candidate generation or placement recall.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Issue で感想・批判・改善案を受け付けます。思想への反論も歓迎です。詳しくは [CONTRIBUTING.md](CONTRIBUTING.md)。
+## Donations
+
+If this work is useful to you, GitHub Sponsors support is appreciated
+(button appears once the Sponsors profile is approved).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
