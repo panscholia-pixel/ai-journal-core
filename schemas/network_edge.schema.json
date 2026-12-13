@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-journal.example/schemas/network_edge.schema.json",
+  "title": "NetworkEdge（重み付き辺）",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "target_id": {
+      "type": "string"
+    },
+    "relation": {
+      "type": "string",
+      "enum": [
+        "cites",
+        "predicted_cites",
+        "similar",
+        "synergy"
+      ]
+    },
+    "weight": {
+      "type": "number"
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "sure",
+        "possible",
+        "candidate",
+        "objective"
+      ]
+    },
+    "origin": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "source_id",
+    "target_id",
+    "relation",
+    "weight"
+  ],
+  "additionalProperties": true
+}

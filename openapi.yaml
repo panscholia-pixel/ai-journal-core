@@ -1,0 +1,100 @@
+openapi: 3.1.0
+info:
+  title: AI査読AI論文ジャーナル 評価API
+  version: 1.0.0
+  description: |
+    ジャーナル（ウェブサイト）とAI評価プログラムの双方向契約。
+    実サービスではAI/プログラムはジャーナルの全情報（投稿者・著者・所属・
+    掲載誌・被引用数・識別子・投稿履歴・AI開示等）を取得してよい。
+    著者・掲載誌・被引用数等を伏せるブラインド制限は、新規論文の15年後を
+    予測させる学習・答え合わせ用モード（blind_backtest）の方法論であり、
+    実サービスの取得制限ではない。ただし得点は掲載誌の格や時間のかかる
+    被引用数に依存させず、内容そのものへの評価とする（メタデータを
+    プロンプトに入れるかは設定、既定は入れない。入れても加点禁止）。
+    対象は新規論文・プレプリント・修士論文・自由研究等。プレスリリースは
+    別項目で点数を混ぜない。表示・ランキングは種別ごとに分離できること。
+    費用が発生したら 503 paid_api_stop を返し、新規受付を止めること。
+servers:
+  - url: http://127.0.0.1:8765
+paths:
+  /health:
+    get:
+      summary: 稼働確認
+      responses: {'200': {description: OK}}
+  /submissions:
+    post:
+      summary: 投稿を登録する
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: 'schemas/submission.schema.json'}
+      responses: {'201': {description: 登録済みSubmission}}
+    get:
+      summary: 投稿一覧（AIが未評価投稿を取得する入口）
+      parameters:
+        - name: status
+          in: query
+          schema: {type: string, enum: [pending, evaluating, evaluated, truth_check_uncertain, truth_check_failed, withdrawn]}
+      responses: {'200': {description: Submission一覧}}
+  /submissions/{submission_id}:
+    get:
+      summary: 投稿1件
+      parameters: [{name: submission_id, in: path, required: true, schema: {type: string}}]
+      responses: {'200': {description: Submission}, '404': {description: Not found}}
+  /evaluations:
+    post:
+      summary: 評価を実行する（submission_id 指定、またはSubmissionを直接渡す）
+      description: 最大8回程度のAPI呼び出しで数十秒かかりうる。ウェブサイト側は非同期ジョブ化すること。
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                submission_id: {type: string}
+      responses:
+        '201': {description: EvaluationResult}
+        '503': {description: paid_api_stop（費用発生のため停止）}
+  /evaluations/{evaluation_id}:
+    get:
+      summary: 評価結果1件
+      parameters: [{name: evaluation_id, in: path, required: true, schema: {type: string}}]
+      responses: {'200': {description: EvaluationResult}, '404': {description: Not found}}
+  /papers/{paper_id}:
+    get:
+      summary: コーパス論文1件（同梱コーパスには著者名を含めていない。実サービス側の全情報取得は制限しない）
+      parameters: [{name: paper_id, in: path, required: true, schema: {type: string}}]
+      responses: {'200': {description: PaperRecord}, '404': {description: Not found}}
+  /papers/{paper_id}/evaluation:
+    get:
+      summary: その論文の最終評価（15年後引用数予測+α、未評価はnull）
+      parameters: [{name: paper_id, in: path, required: true, schema: {type: string}}]
+      responses: {'200': {description: 最終評価}, '404': {description: Not found}}
+  /papers/{paper_id}/neighbors:
+    get:
+      summary: 引用関係の隣接辺と位置指標
+      parameters: [{name: paper_id, in: path, required: true, schema: {type: string}}]
+      responses: {'200': {description: 辺リストと位置指標}}
+  /evaluate:
+    post:
+      summary: 簡易評価（JSONまたはPDFバイナリ）
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title: {type: string}
+                abstract: {type: string}
+                full_text: {type: string}
+                field: {type: string}
+                year: {type: integer}
+                category: {type: string, enum: [research_paper, paper, preprint, masters_thesis, free_research, press_release, other]}
+          application/pdf:
+            schema: {type: string, format: binary}
+      responses:
+        '200': {description: EvaluationResult}
+        '503': {description: paid_api_stop}

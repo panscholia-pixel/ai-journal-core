@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-journal.example/schemas/paper_record.schema.json",
+  "title": "PaperRecord（ネットワーク上の論文）",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string"
+    },
+    "arxiv_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "abstract": {
+      "type": "string"
+    },
+    "field": {
+      "type": "string"
+    },
+    "year": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "track": {
+      "type": "string",
+      "enum": [
+        "research_paper",
+        "paper",
+        "preprint",
+        "masters_thesis",
+        "free_research",
+        "press_release",
+        "other",
+        "corpus"
+      ]
+    },
+    "final_evaluation": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "cited_by_count_objective_only": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "客観点数・答え合わせ専用の被引用数。実サービスで被引用数自体を取得することは制限しないが、得点付けの加点材料にしない。学習・答え合わせ（blind_backtest）では伏せる。"
+    },
+    "source": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "title"
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,5 @@
+# 本体は Python 3.10+ 標準ライブラリのみで動きます。
+# PDF入力を使う場合だけ、どちらかが必要です:
+#   pip install pypdf        （推奨）
+#   または poppler の pdftotext コマンド
+pypdf>=4.0; python_version >= "3.10"

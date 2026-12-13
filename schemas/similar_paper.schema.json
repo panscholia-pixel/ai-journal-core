@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-journal.example/schemas/similar_paper.schema.json",
+  "title": "SimilarPaper",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "year": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "field": {
+      "type": "string"
+    },
+    "final_evaluation": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "bm25_score": {
+      "type": "number"
+    },
+    "relation": {
+      "type": "string",
+      "enum": [
+        "sure",
+        "possible",
+        "candidate"
+      ]
+    },
+    "weight": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "title",
+    "relation"
+  ],
+  "additionalProperties": true
+}

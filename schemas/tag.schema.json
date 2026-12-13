@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-journal.example/schemas/tag.schema.json",
+  "title": "Tag（要素タグとボトルネック役割）",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "tag": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "resolves",
+        "has",
+        "mixed",
+        "unknown"
+      ]
+    },
+    "evidence": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "tag"
+  ],
+  "additionalProperties": true
+}

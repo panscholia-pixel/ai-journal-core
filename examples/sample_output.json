@@ -1,0 +1,502 @@
+{
+  "schema_version": "1.0.0",
+  "evaluation_id": null,
+  "submission_id": null,
+  "track": "preprint",
+  "status": "evaluated",
+  "mock": true,
+  "model": "mock",
+  "prompt_versions": {
+    "citation_prediction": "v2-decimal",
+    "internal_scoring": "vocab-v3",
+    "press_release": "experimental-v1",
+    "similar_confirm": "placement-v1",
+    "tagging": "vocab-v3-roles-experimental",
+    "truth_check": "v4"
+  },
+  "input_snapshot": {
+    "evaluation_mode": "service",
+    "information_access": "service: ジャーナルの全情報を取得可能（取得制限なし）",
+    "metadata_available_fields": [
+      "title"
+    ],
+    "metadata_included_in_scoring_prompt": false,
+    "scoring_input_fields": [
+      "content.title",
+      "content.abstract",
+      "content.full_text"
+    ],
+    "ai_use_disclosure_in_scoring_input": false,
+    "removed_from_scoring_input": [],
+    "warnings": [],
+    "note": "得点は掲載誌の格・被引用数・著者の肩書きに依存させない。AI使用開示は記録のみで評価に未反映。"
+  },
+  "blinding": {
+    "removed": [],
+    "warnings": [],
+    "note": "正規形は input_snapshot を参照。実サービスでは全情報取得可。ブラインドは学習・答え合わせ用。AI開示は除去・記録のみで評価に未反映。"
+  },
+  "layer1_truth_check": {
+    "verdict": "pass",
+    "checks": {
+      "fabrication": "none_detected",
+      "logical_leap": "none_detected",
+      "plagiarism": "none_detected"
+    },
+    "confidence": 0.9,
+    "reasons": [
+      "[mock] 固定応答"
+    ],
+    "citations": [],
+    "retry_procedure": "uncertain は全文抜粋で再判定、fail は同一条件で1回再試行して根拠を保持し、救済は修正版の再提出+再評価のみ。1回で確定させない。"
+  },
+  "layer2_value": {
+    "final_evaluation": {
+      "score": 6.4,
+      "definition": "15年後引用数予測（小数可、満点なし）+ α",
+      "predicted_citations_15y_geometric_mean": 6.4,
+      "predicted_citations_15y_runs": [
+        6.4,
+        6.4,
+        6.4,
+        6.4,
+        6.4
+      ],
+      "low_estimate_median": 1.2,
+      "high_estimate_median": 25.0,
+      "rationales": [
+        "[mock] 固定応答。実評価ではない。",
+        "[mock] 固定応答。実評価ではない。",
+        "[mock] 固定応答。実評価ではない。",
+        "[mock] 固定応答。実評価ではない。",
+        "[mock] 固定応答。実評価ではない。"
+      ],
+      "alpha_total": 0,
+      "alpha_note": "α（最先端・将来性等のボーナス）は現状計算できず0。推測で付けていない。掲載誌の格による加点はしない。",
+      "review_flag": false,
+      "review_flag_rule": "予測の対数範囲が1.0以上（約10倍の開き）",
+      "runs": 5
+    },
+    "internal_scores": {
+      "axes": {
+        "total_score": {
+          "mean": 70.0,
+          "median": 70.0,
+          "range": 0.0,
+          "runs": [
+            70.0,
+            70.0,
+            70.0,
+            70.0,
+            70.0
+          ]
+        },
+        "novelty_score": {
+          "mean": 72.0,
+          "median": 72.0,
+          "range": 0.0,
+          "runs": [
+            72.0,
+            72.0,
+            72.0,
+            72.0,
+            72.0
+          ]
+        },
+        "bottleneck_score": {
+          "mean": 68.0,
+          "median": 68.0,
+          "range": 0.0,
+          "runs": [
+            68.0,
+            68.0,
+            68.0,
+            68.0,
+            68.0
+          ]
+        }
+      },
+      "formal_tags_from_scoring": [
+        "field:math"
+      ],
+      "tag_counts": {
+        "field:math": 5
+      },
+      "review_flag_axes": [],
+      "runs": 5,
+      "note": "内部データ。最終評価は citation prediction + α であり、この0〜100点を最終表示に使わないこと。"
+    },
+    "element_tags": [
+      "field:math"
+    ],
+    "tag_evidence": [
+      {
+        "tag": "field:math",
+        "evidence": null
+      }
+    ],
+    "tag_roles": {},
+    "tag_role_evidence": {},
+    "omitted_concepts": [],
+    "tag_roles_note": "has/resolves 区別は設計メモ実装の実験的フィールド。要旨のみでは has 側が判定しにくい。"
+  },
+  "layer3_network": {
+    "similar_papers": [
+      {
+        "schema_version": "1.0.0",
+        "id": "W2891076703",
+        "title": "Bounding the number of self-avoiding walks: Hammersley–Welsh with polygon insertion",
+        "year": 2020,
+        "field": "math",
+        "final_evaluation": null,
+        "bm25_score": 96.0333,
+        "relation": "sure",
+        "weight": 1.0
+      },
+      {
+        "schema_version": "1.0.0",
+        "id": "W2752176837",
+        "title": "The Hammersley-Welsh bound for self-avoiding walk revisited",
+        "year": 2018,
+        "field": "math",
+        "final_evaluation": null,
+        "bm25_score": 79.0216,
+        "relation": "possible",
+        "weight": 0.5
+      },
+      {
+        "schema_version": "1.0.0",
+        "id": "W2963369608",
+        "title": "Weighted self-avoiding walks",
+        "year": 2019,
+        "field": "math",
+        "final_evaluation": null,
+        "bm25_score": 54.5498,
+        "relation": "possible",
+        "weight": 0.5
+      }
+    ],
+    "similar_papers_method": "bm25_candidates_top10 + ai_confirm (sure/possible)",
+    "placement_edges": [
+      {
+        "schema_version": "1.0.0",
+        "source_id": "new_paper",
+        "target_id": "W2891076703",
+        "relation": "predicted_cites",
+        "weight": 1.0,
+        "confidence": "sure",
+        "origin": "bm25_candidates_top10 + ai_confirm (sure/possible)"
+      },
+      {
+        "schema_version": "1.0.0",
+        "source_id": "new_paper",
+        "target_id": "W2752176837",
+        "relation": "predicted_cites",
+        "weight": 0.5,
+        "confidence": "possible",
+        "origin": "bm25_candidates_top10 + ai_confirm (sure/possible)"
+      },
+      {
+        "schema_version": "1.0.0",
+        "source_id": "new_paper",
+        "target_id": "W2963369608",
+        "relation": "predicted_cites",
+        "weight": 0.5,
+        "confidence": "possible",
+        "origin": "bm25_candidates_top10 + ai_confirm (sure/possible)"
+      }
+    ],
+    "synergy_proposals": [
+      {
+        "schema_version": "1.0.0",
+        "id": "W2057396406",
+        "title": "FURTHER RESULTS ON THE RATE OF CONVERGENCE TO THE CONNECTIVE CONSTANT OF THE HYPERCUBICAL LATTICE",
+        "year": 1962,
+        "final_evaluation": null,
+        "score": 3.0,
+        "method": "two_hop_shared_neighbors_experimental",
+        "reason": "配置先の論文と共通の引用関係を3件持つ",
+        "shared_neighbors": [
+          "W2752176837",
+          "W2891076703",
+          "W2963369608"
+        ]
+      },
+      {
+        "schema_version": "1.0.0",
+        "id": "W1987030319",
+        "title": "Exact Critical Point and Critical Exponents of O(n) Models in Two Dimensions",
+        "year": 1982,
+        "final_evaluation": null,
+        "score": 2.0,
+        "method": "two_hop_shared_neighbors_experimental",
+        "reason": "配置先の論文と共通の引用関係を2件持つ",
+        "shared_neighbors": [
+          "W2752176837",
+          "W2891076703"
+        ]
+      },
+      {
+        "schema_version": "1.0.0",
+        "id": "W2071682864",
+        "title": "Self-Avoiding Walk is Sub-Ballistic",
+        "year": 2013,
+        "final_evaluation": null,
+        "score": 2.0,
+        "method": "two_hop_shared_neighbors_experimental",
+        "reason": "配置先の論文と共通の引用関係を2件持つ",
+        "shared_neighbors": [
+          "W2752176837",
+          "W2891076703"
+        ]
+      },
+      {
+        "schema_version": "1.0.0",
+        "id": "W7224858982",
+        "title": "Quantitative sub-ballisticity of self-avoiding walk on $\\mathbb{Z}^d$",
+        "year": 2026,
+        "final_evaluation": 10.56,
+        "score": 2.0,
+        "method": "two_hop_shared_neighbors_experimental",
+        "reason": "配置先の論文と共通の引用関係を2件持つ",
+        "shared_neighbors": [
+          "W2752176837",
+          "W2891076703"
+        ]
+      },
+      {
+        "schema_version": "1.0.0",
+        "id": "W2017899631",
+        "title": "Über die Verteilung der Wurzeln bei gewissen algebraischen Gleichungen mit ganzzahligen Koeffizienten",
+        "year": 1923,
+        "final_evaluation": null,
+        "score": 1.0,
+        "method": "two_hop_shared_neighbors_experimental",
+        "reason": "配置先の論文と共通の引用関係を1件持つ",
+        "shared_neighbors": [
+          "W2752176837"
+        ]
+      }
+    ],
+    "position_metrics": {
+      "paper_id": null,
+      "placement_edge_count": 3,
+      "placement_weighted_degree": 2.0,
+      "isolation": "connected",
+      "basis": "predicted_placement_edges"
+    }
+  },
+  "press_release_evaluation": null,
+  "usage": [
+    {
+      "stage": "truth_check",
+      "attempt": 1,
+      "http_status": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost": 0,
+      "empty": false,
+      "mock": true
+    },
+    {
+      "stage": "similar_confirm",
+      "attempt": 1,
+      "http_status": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost": 0,
+      "empty": false,
+      "mock": true
+    },
+    {
+      "stage": "citation_prediction",
+      "attempt": 1,
+      "http_status": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost": 0,
+      "empty": false,
+      "mock": true
+    },
+    {
+      "stage": "citation_prediction",
+      "attempt": 1,
+      "http_status": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost": 0,
+      "empty": false,
+      "mock": true
+    },
+    {
+      "stage": "citation_prediction",
+      "attempt": 1,
+      "http_status": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost": 0,
+      "empty": false,
+      "mock": true
+    },
+    {
+      "stage": "citation_prediction",
+      "attempt": 1,
+      "http_status": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost": 0,
+      "empty": false,
+      "mock": true
+    },
+    {
+      "stage": "citation_prediction",
+      "attempt": 1,
+      "http_status": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost": 0,
+      "empty": false,
+      "mock": true
+    },
+    {
+      "stage": "internal_scoring",
+      "attempt": 1,
+      "http_status": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost": 0,
+      "empty": false,
+      "mock": true
+    },
+    {
+      "stage": "internal_scoring",
+      "attempt": 1,
+      "http_status": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost": 0,
+      "empty": false,
+      "mock": true
+    },
+    {
+      "stage": "internal_scoring",
+      "attempt": 1,
+      "http_status": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost": 0,
+      "empty": false,
+      "mock": true
+    },
+    {
+      "stage": "internal_scoring",
+      "attempt": 1,
+      "http_status": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost": 0,
+      "empty": false,
+      "mock": true
+    },
+    {
+      "stage": "internal_scoring",
+      "attempt": 1,
+      "http_status": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost": 0,
+      "empty": false,
+      "mock": true
+    },
+    {
+      "stage": "tagging",
+      "attempt": 1,
+      "http_status": null,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "cost": 0,
+      "empty": false,
+      "mock": true
+    }
+  ],
+  "input_kind": "abstract",
+  "truth_check": {
+    "verdict": "pass",
+    "checks": {
+      "fabrication": "none_detected",
+      "logical_leap": "none_detected",
+      "plagiarism": "none_detected"
+    },
+    "confidence": 0.9,
+    "reasons": [
+      "[mock] 固定応答"
+    ],
+    "citations": [],
+    "retry_procedure": "uncertain は全文抜粋で再判定、fail は同一条件で1回再試行して根拠を保持し、救済は修正版の再提出+再評価のみ。1回で確定させない。"
+  },
+  "final_evaluation": {
+    "score": 6.4,
+    "definition": "15年後引用数予測（小数可、満点なし）+ α",
+    "predicted_citations_15y_geometric_mean": 6.4,
+    "predicted_citations_15y_runs": [
+      6.4,
+      6.4,
+      6.4,
+      6.4,
+      6.4
+    ],
+    "low_estimate_median": 1.2,
+    "high_estimate_median": 25.0,
+    "rationales": [
+      "[mock] 固定応答。実評価ではない。",
+      "[mock] 固定応答。実評価ではない。",
+      "[mock] 固定応答。実評価ではない。",
+      "[mock] 固定応答。実評価ではない。",
+      "[mock] 固定応答。実評価ではない。"
+    ],
+    "alpha_total": 0,
+    "alpha_note": "α（最先端・将来性等のボーナス）は現状計算できず0。推測で付けていない。掲載誌の格による加点はしない。",
+    "review_flag": false,
+    "review_flag_rule": "予測の対数範囲が1.0以上（約10倍の開き）",
+    "runs": 5
+  },
+  "element_tags": [
+    "field:math"
+  ],
+  "similar_papers": [
+    {
+      "schema_version": "1.0.0",
+      "id": "W2891076703",
+      "title": "Bounding the number of self-avoiding walks: Hammersley–Welsh with polygon insertion",
+      "year": 2020,
+      "field": "math",
+      "final_evaluation": null,
+      "bm25_score": 96.0333,
+      "relation": "sure",
+      "weight": 1.0
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "W2752176837",
+      "title": "The Hammersley-Welsh bound for self-avoiding walk revisited",
+      "year": 2018,
+      "field": "math",
+      "final_evaluation": null,
+      "bm25_score": 79.0216,
+      "relation": "possible",
+      "weight": 0.5
+    },
+    {
+      "schema_version": "1.0.0",
+      "id": "W2963369608",
+      "title": "Weighted self-avoiding walks",
+      "year": 2019,
+      "field": "math",
+      "final_evaluation": null,
+      "bm25_score": 54.5498,
+      "relation": "possible",
+      "weight": 0.5
+    }
+  ],
+  "similar_papers_method": "bm25_candidates_top10 + ai_confirm (sure/possible)"
+}

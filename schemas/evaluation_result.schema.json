@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-journal.example/schemas/evaluation_result.schema.json",
+  "title": "EvaluationResult（層ごとの評価結果）",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "evaluation_id": {
+      "type": "string"
+    },
+    "submission_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "track": {
+      "type": "string",
+      "enum": [
+        "research_paper",
+        "paper",
+        "preprint",
+        "masters_thesis",
+        "free_research",
+        "press_release",
+        "other"
+      ],
+      "description": "投稿の種別。プレスリリースは他と混ぜない。"
+    },
+    "status": {
+      "type": "string"
+    },
+    "mock": {
+      "type": "boolean"
+    },
+    "layer1_truth_check": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "layer2_value": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "final_evaluation（15年後引用数予測+α）、internal_scores（内部データ、最終表示禁止）、element_tags、tag_roles"
+    },
+    "layer3_network": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "placement_edges、similar_papers、synergy_proposals、position_metrics"
+    },
+    "press_release_evaluation": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "プレスリリース専用・実験的。論文の点数と混ぜない"
+    },
+    "blinding": {
+      "type": "object",
+      "description": "後方互換エイリアス。正規形は input_snapshot。"
+    },
+    "usage": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "prompt_versions": {
+      "type": "object"
+    },
+    "model": {
+      "type": "string"
+    },
+    "input_snapshot": {
+      "type": "object",
+      "description": "評価に使った入力のスナップショット（再現用）。evaluation_mode（service/blind_backtest）、取得可能だったメタデータ項目、メタデータをプロンプトに入れたか、除去したもの等。"
+    }
+  },
+  "required": [
+    "schema_version",
+    "track",
+    "status",
+    "layer1_truth_check",
+    "layer2_value",
+    "layer3_network"
+  ],
+  "additionalProperties": true
+}

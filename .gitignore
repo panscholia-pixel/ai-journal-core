@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+*.db
+data/corpus.jsonl.gz
+data/edges.jsonl.gz

@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-journal.example/schemas/submission.schema.json",
+  "title": "Submission（ジャーナル投稿。AIは全情報を取得してよい）",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "submission_id": {
+      "type": "string"
+    },
+    "track": {
+      "type": "string",
+      "enum": [
+        "research_paper",
+        "paper",
+        "preprint",
+        "masters_thesis",
+        "free_research",
+        "press_release",
+        "other"
+      ],
+      "description": "種別（拡張可能な列挙。新種別はスキーマのマイナー版で追加し、未知の種別もプログラムは受け付けて種別名を保持する）。research_paper=新規論文、preprint=プレプリント、masters_thesis=修士論文、free_research=自由研究、press_release=プレスリリース（別項目、他と混ぜない）、paper は旧名（research_paper 相当）、other=その他。表示・ランキングは種別ごとに分離できること。"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "evaluating",
+        "evaluated",
+        "truth_check_uncertain",
+        "truth_check_failed",
+        "withdrawn"
+      ]
+    },
+    "submitted_at": {
+      "type": "string"
+    },
+    "display": {
+      "type": "object",
+      "description": "ジャーナルが集める情報。実サービスではAI/プログラムが全て取得してよい（投稿者・著者・所属・掲載誌・被引用数・識別子・投稿履歴・AI開示等）。ただし得点は掲載誌の格・被引用数・著者の肩書きに依存させない。メタデータを得点付けプロンプトに入れるかは設定（include_metadata_in_prompts、既定は入れない）で決める。ブラインド（伏せる）制限は学習・答え合わせ用モードのみ。",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "authors_display": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "affiliations_display": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "venue_display": {
+          "type": "string"
+        },
+        "doi": {
+          "type": "string"
+        },
+        "arxiv_id": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "contact_email": {
+          "type": "string"
+        },
+        "ai_use_disclosure": {
+          "type": "string",
+          "description": "記録のみ。評価に未反映"
+        },
+        "source_paper_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "プレスリリースの元論文へのリンク。点数は引き継がない"
+        },
+        "cited_by_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "被引用数（取得可。ただし得点付けの加点材料にしない）"
+        },
+        "publication_status": {
+          "type": "string",
+          "description": "出版状態（例: published / accepted / unpublished）"
+        },
+        "submitted_by": {
+          "type": "string",
+          "description": "投稿者（アカウント識別子等）"
+        },
+        "submission_history": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "description": "投稿・修正履歴（取得可）"
+        }
+      }
+    },
+    "content": {
+      "type": "object",
+      "description": "本文の材料（タイトル・要旨・全文・分野・年）。得点付けは主にここから行う。評価に使った入力は結果の input_snapshot に記録される。",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "abstract": {
+          "type": "string"
+        },
+        "full_text": {
+          "type": "string"
+        },
+        "pdf_url": {
+          "type": "string"
+        },
+        "field": {
+          "type": "string"
+        },
+        "year": {
+          "type": "integer"
+        }
+      }
+    },
+    "evaluation_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "track",
+    "display",
+    "content"
+  ],
+  "additionalProperties": true
+}

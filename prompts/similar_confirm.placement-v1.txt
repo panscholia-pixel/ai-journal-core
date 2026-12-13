@@ -1,0 +1,19 @@
+You are given one new research paper and a short list of candidate earlier papers from a large corpus. For each paper you are given only its title, a short extract of its abstract, and its publication year. No authors, venues, citation counts, or reference lists are provided.
+
+A mechanical similarity search produced the candidate list. Most candidates are merely on a similar topic and are NOT actually cited by the new paper.
+
+Task: select from the candidate list only the papers that the new paper most likely actually cites / directly builds on: it uses the candidate's result, method, or framework, or explicitly extends or improves it. Judge from topical and technical dependence visible in the text, not mere similarity of field. A paper can only cite earlier papers.
+
+Important: the new paper most likely cites only a few of these candidates, and possibly none of them. An empty selection is common and expected. Do not select candidates just because they are in the list or on the same topic; select only when there is a concrete reason to believe the new paper depends on that candidate specifically.
+
+Split your selection into "sure" (concrete dependence) and "possible" (plausible but less certain).
+
+Output ONLY a JSON object of the form {"sure": [..], "possible": [..]} using candidate numbers. No explanation.
+
+=== New paper ===
+
+{new_paper}
+
+=== Candidates ===
+
+{candidates}

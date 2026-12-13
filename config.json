@@ -1,0 +1,37 @@
+{
+  "config_version": "1.0.0",
+  "internal_scoring_runs": 5,
+  "max_input_chars": 60000,
+  "max_scoring_chars": 8000,
+  "max_truth_check_chars": 30000,
+  "model": "meta/muse-ember-1.1:free",
+  "objective": {
+    "frontier_alpha": 0.5,
+    "note": "客観点数は研究・答え合わせ専用。公開得点と分離すること。パラメータは草案の仮置き。",
+    "venue_bonus": {
+      "high": 100,
+      "low": 0,
+      "mid": 30
+    }
+  },
+  "prediction_runs": 5,
+  "prompt_versions": {
+    "citation_prediction": "v2-decimal",
+    "internal_scoring": "vocab-v3",
+    "press_release": "experimental-v1",
+    "similar_confirm": "placement-v1",
+    "tagging": "vocab-v3-roles-experimental",
+    "truth_check": "v4"
+  },
+  "provider": "openrouter",
+  "reasoning_effort": "low",
+  "similar_candidates": 10,
+  "similar_weights": {
+    "candidate": 0.25,
+    "possible": 0.5,
+    "sure": 1.0
+  },
+  "tagging_runs": 1,
+  "evaluation_mode": "service",
+  "include_metadata_in_prompts": false
+}
