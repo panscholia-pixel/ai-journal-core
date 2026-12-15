@@ -37,7 +37,7 @@ Requirements: Python 3.10+. The core uses only the standard library.
 `pypdf` is needed only for PDF input.
 
 ```sh
-git clone https://github.com/panscholia-pixel/ai-journal-core.git
+git clone https://github.com/panscholia/ai-journal-core.git
 cd ai-journal-core
 
 # Run the test suite (mock mode, no API key required)
@@ -284,15 +284,18 @@ caveats in [`docs/MEASUREMENTS.md`](docs/MEASUREMENTS.md).
 
 | Task | Result |
 |---|---|
-| Placement, test-100 | precision 59.2%, recall ~32%, F1 0.423 |
-| Placement, separate-seed 100 | precision 50.2%, F1 0.407 |
-| Candidate coverage @100 | true targets in candidate list 65–70% |
+| Placement, test-100 | precision 60.9%, recall ~32%, F1 0.427 |
+| Placement, separate-seed 100 | precision 51.1%, F1 0.403 |
+| Candidate coverage @100 | true targets in candidate list 65–73% |
 | Landmine rejection (24 synthetic bad + 20 sound) | LLM alone 17/20; + mechanical matching 20/20, 0 false rejections |
-| 15-year citation prediction | rank correlation 0.672 (content only) |
+| 15-year citation prediction | within 2× for 68.6% (high-citation set), 33.9% (representative sample) |
 
-Candidate generation is the current bottleneck: most missed citation
-targets never reach the candidate list. Placement is far from solved;
-that is the active research problem in this repository.
+Candidate generation is the main bottleneck: most missed citation
+targets never reach the candidate list. Placement is far from solved.
+
+Development concluded on 2026-12-15. The final measured state, including
+negative results and limitations, is recorded in
+[`docs/FINAL_RESULTS.md`](docs/FINAL_RESULTS.md).
 
 ## Project structure
 
