@@ -370,8 +370,10 @@ recall. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Donations
 
-If this work is useful to you, GitHub Sponsors support is appreciated
-(the button appears once the Sponsors profile is approved).
+If this work is useful to you, support through
+[GitHub Sponsors](https://github.com/sponsors/panscholia) is appreciated.
+Sponsorship helps cover hosting, data, and compute costs for keeping this
+research prototype available and documented.
 
 ## License
 
