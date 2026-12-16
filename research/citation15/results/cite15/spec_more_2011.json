@@ -1,0 +1,57 @@
+{
+ "tag": "spec_more_2011",
+ "args": {
+  "--test_year": "2011",
+  "--feats": "meta,meta2,te,tfidf,tknn,spec",
+  "--tag": "spec_more_2011",
+  "--threads": "4"
+ },
+ "metrics": [
+  {
+   "set": "model",
+   "n": 37598,
+   "spearman": 0.7397,
+   "pearson_log": 0.7568,
+   "mae_log": 0.6752,
+   "r2_log": 0.5676,
+   "within": 0.6275,
+   "top10pct": 0.5621,
+   "top1pct": 0.336
+  },
+  {
+   "set": "median_baseline",
+   "n": 37598,
+   "spearman": NaN,
+   "pearson_log": NaN,
+   "mae_log": 1.1163,
+   "r2_log": -0.1766,
+   "within": 0.6253,
+   "top10pct": 0.0641,
+   "top1pct": 0.0
+  },
+  {
+   "set": "model_cs",
+   "n": 30132,
+   "spearman": 0.7377,
+   "pearson_log": 0.7589,
+   "mae_log": 0.6683,
+   "r2_log": 0.5699,
+   "within": 0.633,
+   "top10pct": 0.5679,
+   "top1pct": 0.3522
+  },
+  {
+   "set": "model_math",
+   "n": 7466,
+   "spearman": 0.7443,
+   "pearson_log": 0.7475,
+   "mae_log": 0.7028,
+   "r2_log": 0.5563,
+   "within": 0.605,
+   "top10pct": 0.5282,
+   "top1pct": 0.2568
+  }
+ ],
+ "n_features": 153,
+ "best_iter": 1536
+}

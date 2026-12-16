@@ -1,0 +1,58 @@
+{
+ "tag": "preprint_spec_2011",
+ "args": {
+  "--test_year": "2011",
+  "--feats": "meta,meta2,te,tfidf,tknn,spec",
+  "--scenario": "preprint",
+  "--tag": "preprint_spec_2011",
+  "--threads": "4"
+ },
+ "metrics": [
+  {
+   "set": "model",
+   "n": 37598,
+   "spearman": 0.6986,
+   "pearson_log": 0.7029,
+   "mae_log": 0.7413,
+   "r2_log": 0.4853,
+   "within": 0.5925,
+   "top10pct": 0.4844,
+   "top1pct": 0.2933
+  },
+  {
+   "set": "median_baseline",
+   "n": 37598,
+   "spearman": NaN,
+   "pearson_log": NaN,
+   "mae_log": 1.1163,
+   "r2_log": -0.1766,
+   "within": 0.6253,
+   "top10pct": 0.0641,
+   "top1pct": 0.0
+  },
+  {
+   "set": "model_cs",
+   "n": 30132,
+   "spearman": 0.7008,
+   "pearson_log": 0.7082,
+   "mae_log": 0.73,
+   "r2_log": 0.4907,
+   "within": 0.6013,
+   "top10pct": 0.4929,
+   "top1pct": 0.299
+  },
+  {
+   "set": "model_math",
+   "n": 7466,
+   "spearman": 0.6869,
+   "pearson_log": 0.6817,
+   "mae_log": 0.7869,
+   "r2_log": 0.4622,
+   "within": 0.5569,
+   "top10pct": 0.4437,
+   "top1pct": 0.2703
+  }
+ ],
+ "n_features": 153,
+ "best_iter": 871
+}

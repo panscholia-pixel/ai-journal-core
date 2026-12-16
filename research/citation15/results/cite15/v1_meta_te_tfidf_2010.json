@@ -1,0 +1,56 @@
+{
+ "tag": "v1_meta_te_tfidf_2010",
+ "args": {
+  "--test_year": "2010",
+  "--feats": "meta,te,tfidf",
+  "--tag": "v1_meta_te_tfidf_2010"
+ },
+ "metrics": [
+  {
+   "set": "model",
+   "n": 25137,
+   "spearman": 0.7252,
+   "pearson_log": 0.7332,
+   "mae_log": 0.7045,
+   "r2_log": 0.5368,
+   "within": 0.6146,
+   "top10pct": 0.5364,
+   "top1pct": 0.2629
+  },
+  {
+   "set": "median_baseline",
+   "n": 25137,
+   "spearman": NaN,
+   "pearson_log": NaN,
+   "mae_log": 1.1294,
+   "r2_log": -0.1809,
+   "within": 0.6231,
+   "top10pct": 0.074,
+   "top1pct": 0.0
+  },
+  {
+   "set": "model_cs",
+   "n": 20511,
+   "spearman": 0.7254,
+   "pearson_log": 0.736,
+   "mae_log": 0.6968,
+   "r2_log": 0.5412,
+   "within": 0.6196,
+   "top10pct": 0.551,
+   "top1pct": 0.3024
+  },
+  {
+   "set": "model_math",
+   "n": 4626,
+   "spearman": 0.7221,
+   "pearson_log": 0.7197,
+   "mae_log": 0.7386,
+   "r2_log": 0.5162,
+   "within": 0.5921,
+   "top10pct": 0.474,
+   "top1pct": 0.087
+  }
+ ],
+ "n_features": 103,
+ "best_iter": 407
+}

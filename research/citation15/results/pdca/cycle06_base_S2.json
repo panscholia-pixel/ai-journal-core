@@ -1,0 +1,126 @@
+{
+ "tag": "cycle06_base_S2",
+ "args": {
+  "--tag": "cycle06_base_S2",
+  "--splits": "S2",
+  "--opt_use_lift": "1",
+  "--aux": "0"
+ },
+ "splits": {
+  "S2": {
+   "thresholds": {
+    "t_possible": 0.4508,
+    "val_p": 0.563,
+    "val_r": 0.1301,
+    "val_f1": 0.2114,
+    "t_certain": 0.712,
+    "val_cert_p": 0.8372,
+    "val_cert_r": 0.0071
+   },
+   "results": [
+    {
+     "set": "T100a",
+     "n": 100,
+     "true_edges": 1455,
+     "r10": 0.288,
+     "cand_recall": 0.8344,
+     "precision": 0.6455,
+     "recall": 0.2027,
+     "f1": 0.3086,
+     "cert_p": 0.96,
+     "cert_r": 0.0165,
+     "near": 0.9938,
+     "hub10": 6,
+     "hub_prec": 0.5256,
+     "edges_per_paper": 4.57,
+     "wins": {
+      "f1": true,
+      "r10": true,
+      "recall": true,
+      "precision": true,
+      "cert_p": true,
+      "near": true
+     },
+     "all_win": true
+    },
+    {
+     "set": "T100b",
+     "n": 100,
+     "true_edges": 1488,
+     "r10": 0.252,
+     "cand_recall": 0.7991,
+     "precision": 0.5685,
+     "recall": 0.1478,
+     "f1": 0.2347,
+     "cert_p": 0.9091,
+     "cert_r": 0.0067,
+     "near": 0.994,
+     "hub10": 3,
+     "hub_prec": 0.6042,
+     "edges_per_paper": 3.87,
+     "wins": {
+      "f1": true,
+      "r10": true,
+      "recall": false,
+      "precision": true,
+      "cert_p": true,
+      "near": true
+     },
+     "all_win": false
+    },
+    {
+     "set": "T1000",
+     "n": 1000,
+     "true_edges": 15068,
+     "r10": 0.2473,
+     "cand_recall": 0.8131,
+     "precision": 0.5803,
+     "recall": 0.148,
+     "f1": 0.2358,
+     "cert_p": 0.903,
+     "cert_r": 0.008,
+     "near": 0.9926,
+     "hub10": 7,
+     "hub_prec": 0.5546,
+     "edges_per_paper": 3.84,
+     "wins": {
+      "f1": true,
+      "r10": true,
+      "recall": false,
+      "precision": true,
+      "cert_p": true,
+      "near": true
+     },
+     "all_win": false
+    },
+    {
+     "set": "T300rich",
+     "n": 300,
+     "true_edges": 8104,
+     "r10": 0.1934,
+     "cand_recall": 0.8147,
+     "precision": 0.64,
+     "recall": 0.1402,
+     "f1": 0.23,
+     "cert_p": 0.9636,
+     "cert_r": 0.0065,
+     "near": 1.0,
+     "hub10": 5,
+     "hub_prec": 0.5986,
+     "edges_per_paper": 5.92,
+     "wins": {
+      "f1": false,
+      "r10": false,
+      "recall": false,
+      "precision": true,
+      "cert_p": true,
+      "near": true
+     },
+     "all_win": false
+    }
+   ]
+  }
+ },
+ "all_win": false,
+ "elapsed_s": 1061
+}

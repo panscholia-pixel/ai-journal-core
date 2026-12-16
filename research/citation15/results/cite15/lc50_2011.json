@@ -1,0 +1,57 @@
+{
+ "tag": "lc50_2011",
+ "args": {
+  "--test_year": "2011",
+  "--feats": "meta,meta2,te,tfidf",
+  "--train_frac": "0.5",
+  "--tag": "lc50_2011"
+ },
+ "metrics": [
+  {
+   "set": "model",
+   "n": 25590,
+   "spearman": 0.7184,
+   "pearson_log": 0.7274,
+   "mae_log": 0.7101,
+   "r2_log": 0.5248,
+   "within": 0.6138,
+   "top10pct": 0.519,
+   "top1pct": 0.251
+  },
+  {
+   "set": "median_baseline",
+   "n": 25590,
+   "spearman": NaN,
+   "pearson_log": NaN,
+   "mae_log": 1.1143,
+   "r2_log": -0.1739,
+   "within": 0.6267,
+   "top10pct": 0.066,
+   "top1pct": 0.0
+  },
+  {
+   "set": "model_cs",
+   "n": 20484,
+   "spearman": 0.7159,
+   "pearson_log": 0.7287,
+   "mae_log": 0.7052,
+   "r2_log": 0.5259,
+   "within": 0.6185,
+   "top10pct": 0.5264,
+   "top1pct": 0.2794
+  },
+  {
+   "set": "model_math",
+   "n": 5106,
+   "spearman": 0.7247,
+   "pearson_log": 0.7212,
+   "mae_log": 0.7299,
+   "r2_log": 0.518,
+   "within": 0.595,
+   "top10pct": 0.4863,
+   "top1pct": 0.1765
+  }
+ ],
+ "n_features": 114,
+ "best_iter": 558
+}

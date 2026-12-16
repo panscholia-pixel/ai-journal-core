@@ -1,0 +1,344 @@
+{
+ "tag": "cycle14_emb_op_S1",
+ "args": {
+  "--tag": "cycle14_emb_op_S1",
+  "--splits": "S1",
+  "--opt_use_lift": "1",
+  "--aux": "1",
+  "--full": "1",
+  "--ytol": "0",
+  "--pmin": "0.56",
+  "--cmin": "0.74",
+  "--ntrain": "3000",
+  "--trees": "160",
+  "--depth": "4",
+  "--glr": "0.1",
+  "--emb": "1",
+  "--pmins": "0.55,0.58"
+ },
+ "splits": {
+  "S1_p0.55": {
+   "results": [
+    {
+     "set": "T100a",
+     "n": 100,
+     "true_edges": 1742,
+     "r10": 0.2956,
+     "cand_recall": 0.8433,
+     "precision": 0.6074,
+     "recall": 0.2434,
+     "f1": 0.3475,
+     "cert_p": 0.7835,
+     "cert_r": 0.1039,
+     "near": 1.0,
+     "hub10": 3,
+     "hub_prec": 0.5636,
+     "edges_per_paper": 6.98,
+     "wins": {
+      "f1": true,
+      "r10": true,
+      "recall": true,
+      "precision": true,
+      "cert_p": true,
+      "near": true
+     },
+     "all_win": true
+    },
+    {
+     "set": "T100b",
+     "n": 100,
+     "true_edges": 1783,
+     "r10": 0.2462,
+     "cand_recall": 0.8222,
+     "precision": 0.5559,
+     "recall": 0.1952,
+     "f1": 0.2889,
+     "cert_p": 0.7279,
+     "cert_r": 0.06,
+     "near": 1.0,
+     "hub10": 5,
+     "hub_prec": 0.4211,
+     "edges_per_paper": 6.26,
+     "wins": {
+      "f1": true,
+      "r10": true,
+      "recall": true,
+      "precision": true,
+      "cert_p": true,
+      "near": true
+     },
+     "all_win": true
+    },
+    {
+     "set": "T1000",
+     "n": 1000,
+     "true_edges": 17159,
+     "r10": 0.2571,
+     "cand_recall": 0.8541,
+     "precision": 0.5233,
+     "recall": 0.2175,
+     "f1": 0.3073,
+     "cert_p": 0.6998,
+     "cert_r": 0.0746,
+     "near": 0.9971,
+     "hub10": 6,
+     "hub_prec": 0.4364,
+     "edges_per_paper": 7.13,
+     "wins": {
+      "f1": true,
+      "r10": true,
+      "recall": true,
+      "precision": true,
+      "cert_p": true,
+      "near": true
+     },
+     "all_win": true
+    },
+    {
+     "set": "T300rich",
+     "n": 300,
+     "true_edges": 7917,
+     "r10": 0.2138,
+     "cand_recall": 0.8511,
+     "precision": 0.566,
+     "recall": 0.1922,
+     "f1": 0.287,
+     "cert_p": 0.7139,
+     "cert_r": 0.0611,
+     "near": 0.9991,
+     "hub10": 5,
+     "hub_prec": 0.5256,
+     "edges_per_paper": 8.96,
+     "wins": {
+      "f1": true,
+      "r10": false,
+      "recall": true,
+      "precision": true,
+      "cert_p": true,
+      "near": true
+     },
+     "all_win": false
+    }
+   ]
+  },
+  "S1_p0.58": {
+   "results": [
+    {
+     "set": "T100a",
+     "n": 100,
+     "true_edges": 1742,
+     "r10": 0.2956,
+     "cand_recall": 0.8433,
+     "precision": 0.6421,
+     "recall": 0.2101,
+     "f1": 0.3166,
+     "cert_p": 0.7835,
+     "cert_r": 0.1039,
+     "near": 1.0,
+     "hub10": 3,
+     "hub_prec": 0.6863,
+     "edges_per_paper": 5.7,
+     "wins": {
+      "f1": true,
+      "r10": true,
+      "recall": true,
+      "precision": true,
+      "cert_p": true,
+      "near": true
+     },
+     "all_win": true
+    },
+    {
+     "set": "T100b",
+     "n": 100,
+     "true_edges": 1783,
+     "r10": 0.2462,
+     "cand_recall": 0.8222,
+     "precision": 0.596,
+     "recall": 0.1655,
+     "f1": 0.259,
+     "cert_p": 0.7279,
+     "cert_r": 0.06,
+     "near": 1.0,
+     "hub10": 5,
+     "hub_prec": 0.4677,
+     "edges_per_paper": 4.95,
+     "wins": {
+      "f1": true,
+      "r10": true,
+      "recall": true,
+      "precision": true,
+      "cert_p": true,
+      "near": true
+     },
+     "all_win": true
+    },
+    {
+     "set": "T1000",
+     "n": 1000,
+     "true_edges": 17159,
+     "r10": 0.2571,
+     "cand_recall": 0.8541,
+     "precision": 0.5554,
+     "recall": 0.1878,
+     "f1": 0.2807,
+     "cert_p": 0.6998,
+     "cert_r": 0.0746,
+     "near": 0.9973,
+     "hub10": 6,
+     "hub_prec": 0.4828,
+     "edges_per_paper": 5.8,
+     "wins": {
+      "f1": true,
+      "r10": true,
+      "recall": true,
+      "precision": true,
+      "cert_p": true,
+      "near": true
+     },
+     "all_win": true
+    },
+    {
+     "set": "T300rich",
+     "n": 300,
+     "true_edges": 7917,
+     "r10": 0.2138,
+     "cand_recall": 0.8511,
+     "precision": 0.5956,
+     "recall": 0.1645,
+     "f1": 0.2577,
+     "cert_p": 0.7139,
+     "cert_r": 0.0611,
+     "near": 0.9989,
+     "hub10": 5,
+     "hub_prec": 0.562,
+     "edges_per_paper": 7.29,
+     "wins": {
+      "f1": true,
+      "r10": false,
+      "recall": true,
+      "precision": true,
+      "cert_p": true,
+      "near": true
+     },
+     "all_win": false
+    }
+   ]
+  },
+  "S1": {
+   "thresholds": {
+    "t_possible": 0.4169,
+    "val_p": 0.5608,
+    "val_r": 0.215,
+    "val_f1": 0.3109,
+    "t_certain": 0.6036,
+    "val_cert_p": 0.7405,
+    "val_cert_r": 0.0849
+   },
+   "results": [
+    {
+     "set": "T100a",
+     "n": 100,
+     "true_edges": 1742,
+     "r10": 0.2956,
+     "cand_recall": 0.8433,
+     "precision": 0.6115,
+     "recall": 0.2377,
+     "f1": 0.3423,
+     "cert_p": 0.7835,
+     "cert_r": 0.1039,
+     "near": 1.0,
+     "hub10": 3,
+     "hub_prec": 0.5556,
+     "edges_per_paper": 6.77,
+     "wins": {
+      "f1": true,
+      "r10": true,
+      "recall": true,
+      "precision": true,
+      "cert_p": true,
+      "near": true
+     },
+     "all_win": true
+    },
+    {
+     "set": "T100b",
+     "n": 100,
+     "true_edges": 1783,
+     "r10": 0.2462,
+     "cand_recall": 0.8222,
+     "precision": 0.5601,
+     "recall": 0.1907,
+     "f1": 0.2845,
+     "cert_p": 0.7279,
+     "cert_r": 0.06,
+     "near": 1.0,
+     "hub10": 5,
+     "hub_prec": 0.4366,
+     "edges_per_paper": 6.07,
+     "wins": {
+      "f1": true,
+      "r10": true,
+      "recall": true,
+      "precision": true,
+      "cert_p": true,
+      "near": true
+     },
+     "all_win": true
+    },
+    {
+     "set": "T1000",
+     "n": 1000,
+     "true_edges": 17159,
+     "r10": 0.2571,
+     "cand_recall": 0.8541,
+     "precision": 0.531,
+     "recall": 0.2135,
+     "f1": 0.3045,
+     "cert_p": 0.6998,
+     "cert_r": 0.0746,
+     "near": 0.9972,
+     "hub10": 6,
+     "hub_prec": 0.4453,
+     "edges_per_paper": 6.9,
+     "wins": {
+      "f1": true,
+      "r10": true,
+      "recall": true,
+      "precision": true,
+      "cert_p": true,
+      "near": true
+     },
+     "all_win": true
+    },
+    {
+     "set": "T300rich",
+     "n": 300,
+     "true_edges": 7917,
+     "r10": 0.2138,
+     "cand_recall": 0.8511,
+     "precision": 0.5737,
+     "recall": 0.1883,
+     "f1": 0.2836,
+     "cert_p": 0.7139,
+     "cert_r": 0.0611,
+     "near": 0.9991,
+     "hub10": 6,
+     "hub_prec": 0.5458,
+     "edges_per_paper": 8.66,
+     "wins": {
+      "f1": true,
+      "r10": false,
+      "recall": true,
+      "precision": true,
+      "cert_p": true,
+      "near": true
+     },
+     "all_win": false
+    }
+   ]
+  }
+ },
+ "all_win": false,
+ "elapsed_s": 3227
+}

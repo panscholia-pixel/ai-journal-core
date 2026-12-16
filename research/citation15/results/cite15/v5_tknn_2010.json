@@ -1,0 +1,56 @@
+{
+ "tag": "v5_tknn_2010",
+ "args": {
+  "--test_year": "2010",
+  "--feats": "meta,meta2,te,tfidf,tknn",
+  "--tag": "v5_tknn_2010"
+ },
+ "metrics": [
+  {
+   "set": "model",
+   "n": 25137,
+   "spearman": 0.7299,
+   "pearson_log": 0.7397,
+   "mae_log": 0.699,
+   "r2_log": 0.5452,
+   "within": 0.6129,
+   "top10pct": 0.5432,
+   "top1pct": 0.247
+  },
+  {
+   "set": "median_baseline",
+   "n": 25137,
+   "spearman": NaN,
+   "pearson_log": NaN,
+   "mae_log": 1.1294,
+   "r2_log": -0.1809,
+   "within": 0.6231,
+   "top10pct": 0.074,
+   "top1pct": 0.0
+  },
+  {
+   "set": "model_cs",
+   "n": 20511,
+   "spearman": 0.7298,
+   "pearson_log": 0.742,
+   "mae_log": 0.6922,
+   "r2_log": 0.5486,
+   "within": 0.6175,
+   "top10pct": 0.5568,
+   "top1pct": 0.278
+  },
+  {
+   "set": "model_math",
+   "n": 4626,
+   "spearman": 0.7283,
+   "pearson_log": 0.7285,
+   "mae_log": 0.729,
+   "r2_log": 0.5286,
+   "within": 0.5925,
+   "top10pct": 0.4784,
+   "top1pct": 0.1304
+  }
+ ],
+ "n_features": 117,
+ "best_iter": 480
+}
